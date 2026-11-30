@@ -1,3 +1,5 @@
+import { trackUmamiEvent } from './umami'
+
 export const TRACKATON_WEBSITE_ID = 'jd79w2wpqpayas6bw1j9nhb20h7yqj82'
 export const TRACKATON_ENDPOINT = 'https://resolute-orca-949.convex.site/api/e'
 
@@ -66,10 +68,33 @@ export function trackatonBootstrapSource(): string {
         }).catch(function(){});
       } catch (e) {}
     }
+    function umamiPayload(extra) {
+      try {
+        var safe = {};
+        if (extra && extra.plan) {
+          var plan = allowedPlan(extra.plan);
+          if (plan) safe.plan = plan;
+        }
+        if (extra && extra.tagName) safe.tagName = String(extra.tagName).substring(0, 32);
+        return safe;
+      } catch (e) {
+        return {};
+      }
+    }
+    function trackUmami(name, extra) {
+      try {
+        if (!name) return;
+        var umami = window.umami;
+        if (!umami || typeof umami.track !== "function") return;
+        umami.track(String(name).substring(0, 64), umamiPayload(extra || {}));
+      } catch (e) {}
+    }
     function trackCustom(name, extra) {
       try {
         if (!name) return;
-        send("custom", String(name).substring(0, 64), extra || {});
+        var eventName = String(name).substring(0, 64);
+        send("custom", eventName, extra || {});
+        trackUmami(eventName, extra || {});
       } catch (e) {}
     }
     window.qrbutikTrack = function(name, extra) {
@@ -145,7 +170,9 @@ export function trackFunnelEvent(
     const track = (window as TrackatonGlobals).qrbutikTrack
     if (typeof track !== 'function') return
     const plan = metadata?.plan
-    track(name, plan && isTrackatonPlan(plan) ? { plan } : {})
+    const safePlan = plan && isTrackatonPlan(plan) ? { plan } : {}
+    track(name, safePlan)
+    trackUmamiEvent(name, safePlan.plan ? { plan: safePlan.plan } : undefined)
   } catch {
     // Tracking must never break the page.
   }

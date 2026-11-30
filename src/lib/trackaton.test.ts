@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   TRACKATON_ENDPOINT,
   TRACKATON_WEBSITE_ID,
@@ -105,6 +105,11 @@ describe('trackaton bootstrap', () => {
     expect(source).not.toContain('useRouter')
   })
 
+  it('mirrors custom events to Umami when available', () => {
+    expect(source).toContain('window.umami')
+    expect(source).toContain('umami.track')
+  })
+
   it('names the funnel events and keeps plan metadata on an allowlist', () => {
     expect(source).toContain('demo_opened')
     expect(source).toContain('signup_started')
@@ -143,6 +148,26 @@ describe('trackaton runtime', () => {
       'custom:demo_opened',
     ])
     expect(harness.posts[2]?.metadata.plan).toBeUndefined()
+  })
+
+  it('mirrors click events to Umami', () => {
+    const harness = installSnippet('/')
+    restore = harness.restore
+    const umamiTrack = vi.fn()
+    ;(globalThis.window as { umami?: { track: typeof umamiTrack } }).umami = {
+      track: umamiTrack,
+    }
+
+    harness.click({
+      tagName: 'A',
+      innerText: 'Prova live kiosk',
+      getAttribute: (name) =>
+        name === 'trackaton-on-click' ? 'live_kiosk_click' : null,
+    })
+
+    expect(umamiTrack).toHaveBeenCalledWith('live_kiosk_click', {
+      tagName: 'A',
+    })
   })
 
   it('sends live_kiosk_click from the existing click attribute', () => {
@@ -273,5 +298,23 @@ describe('trackFunnelEvent', () => {
   it('does nothing when the snippet is missing', () => {
     Object.assign(globalThis, { window: {} })
     expect(() => trackFunnelEvent('signup_started')).not.toThrow()
+  })
+
+  it('mirrors funnel events to Umami', () => {
+    const umamiTrack = vi.fn()
+    const trackatonTrack = vi.fn()
+    Object.assign(globalThis, {
+      window: {
+        qrbutikTrack: trackatonTrack,
+        umami: { track: umamiTrack },
+      },
+    })
+
+    trackFunnelEvent('checkout_started', { plan: 'event' })
+
+    expect(trackatonTrack).toHaveBeenCalledWith('checkout_started', {
+      plan: 'event',
+    })
+    expect(umamiTrack).toHaveBeenCalledWith('checkout_started', { plan: 'event' })
   })
 })
