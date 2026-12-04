@@ -54,6 +54,11 @@ export const createAuth = (ctx: GenericCtx<DataModel>) => {
   return betterAuth({
     baseURL: convexSiteUrl,
     trustedOrigins,
+    // OAuth state is stored and checked in the database. Google sign-in also
+    // requires a PKCE code verifier (S256) in better-auth 1.7.
+    account: {
+      storeStateStrategy: "database",
+    },
     advanced: {
       defaultCookieAttributes: {
         sameSite: "none",
