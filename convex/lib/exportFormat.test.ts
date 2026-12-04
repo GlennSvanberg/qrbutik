@@ -1,3 +1,4 @@
+import ExcelJS from 'exceljs'
 import { describe, expect, it } from 'vitest'
 import { buildExcelExport } from './buildExcelExport'
 import {
@@ -53,6 +54,23 @@ describe('exportFormat', () => {
     const buffer = await buildExcelExport([row()])
     expect(buffer.length).toBeGreaterThan(1000)
     expect(buffer.subarray(0, 2).toString()).toBe('PK')
+
+    const workbook = new ExcelJS.Workbook()
+    await workbook.xlsx.load(
+      buffer as unknown as Parameters<(typeof workbook.xlsx)['load']>[0],
+    )
+    const sheet = workbook.getWorksheet('Transaktioner')
+    expect(sheet).toBeDefined()
+    expect(sheet?.getCell('A1').value).toBe('Datum')
+    expect(sheet?.getCell('B1').value).toBe('Kiosk')
+    expect(sheet?.getCell('C1').value).toBe('Belopp (kr)')
+    expect(sheet?.getCell('B2').value).toBe('Cupkiosk')
+    expect(sheet?.getCell('C2').value).toBe(125)
+    expect(sheet?.getCell('D2').value).toBe('ABC123')
+    expect(sheet?.getCell('E2').value).toBe('Verifierad')
+    expect(sheet?.getCell('F2').value).toBe('1x Korv med bröd (25 kr)')
+    expect(sheet?.getCell('G2').value).toBe(1)
+    expect(sheet?.getCell('A2').value).toBeInstanceOf(Date)
   })
 
   it('builds a balanced SIE4 file with required posts and PC8 bytes', () => {
