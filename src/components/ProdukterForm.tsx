@@ -77,7 +77,7 @@ export function ProdukterForm({
                 type="button"
                 onClick={() => removeProduct(product.id)}
                 className="relaxed-secondary-button h-12 cursor-pointer px-4 text-sm font-semibold text-brand-muted"
-                trackaton-on-click="product-remove-row"
+                data-umami-event="product-remove-row"
               >
                 Ta bort
               </button>
@@ -90,7 +90,7 @@ export function ProdukterForm({
         type="button"
         onClick={onAddRow ?? addRow}
         className="relaxed-secondary-button h-12 cursor-pointer border-dashed px-6 text-sm font-semibold text-brand-muted"
-        trackaton-on-click="product-add-row"
+        data-umami-event="product-add-row"
       >
         Lägg till en ny rad
       </button>

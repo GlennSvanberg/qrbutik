@@ -288,7 +288,7 @@ function ActiveShopView({
             <Link
               to="/glenn"
               className="relaxed-primary-button mt-4 inline-flex h-12 cursor-pointer items-center justify-center px-6 text-sm font-semibold text-white"
-              trackaton-on-click="demo-kiosk-cta"
+              data-umami-event="demo-kiosk-cta"
             >
               Läs mer om klubblicens
             </Link>
@@ -321,7 +321,7 @@ function ActiveShopView({
                         <button
                           onClick={() => removeFromCart(product._id)}
                           className="relaxed-secondary-button flex h-12 w-12 items-center justify-center rounded-full text-brand-muted active:scale-95"
-                          trackaton-on-click="shop-remove-from-cart"
+                          data-umami-event="shop-remove-from-cart"
                         >
                           <svg
                             width="20"
@@ -344,7 +344,7 @@ function ActiveShopView({
                     <button
                       onClick={() => addToCart(product)}
                       className="relaxed-primary-button flex h-12 w-12 items-center justify-center rounded-full text-white active:scale-95"
-                      trackaton-on-click="shop-add-to-cart"
+                      data-umami-event="shop-add-to-cart"
                     >
                       <svg
                         width="20"
@@ -393,7 +393,7 @@ function ActiveShopView({
               onClick={handlePay}
               disabled={isSubmitting}
               className="relaxed-primary-button flex w-full items-center justify-center gap-3 rounded-2xl py-4 text-lg font-bold text-white shadow-lg shadow-[var(--color-shadow)] active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100"
-              trackaton-on-click="shop-pay-swish"
+              data-umami-event="shop-pay-swish"
             >
               {isSubmitting ? (
                 <div className="h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent" />

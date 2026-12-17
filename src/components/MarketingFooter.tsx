@@ -8,21 +8,21 @@ export function MarketingFooter() {
         <a
           href="/kontakt"
           className="rounded-full px-3 py-1 transition hover:bg-brand-accent hover:text-brand-foreground"
-          trackaton-on-click="footer-kontakt"
+          data-umami-event="footer-kontakt"
         >
           Kontakt
         </a>
         <a
           href="/kontakt"
           className="rounded-full px-3 py-1 transition hover:bg-brand-accent hover:text-brand-foreground"
-          trackaton-on-click="footer-support"
+          data-umami-event="footer-support"
         >
           Support
         </a>
         <a
           href="/integritet"
           className="rounded-full px-3 py-1 transition hover:bg-brand-accent hover:text-brand-foreground"
-          trackaton-on-click="footer-integritet"
+          data-umami-event="footer-integritet"
         >
           Integritet
         </a>
@@ -35,7 +35,7 @@ export function MarketingFooter() {
         <a
           href="/villkor"
           className="rounded-full px-3 py-1 transition hover:bg-brand-accent hover:text-brand-foreground"
-          trackaton-on-click="footer-villkor"
+          data-umami-event="footer-villkor"
         >
           Villkor
         </a>

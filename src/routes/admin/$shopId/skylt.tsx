@@ -65,7 +65,7 @@ function ShopQrSign({ shop }: { shop: Doc<'shops'> }) {
               type="button"
               onClick={() => window.print()}
               className="relaxed-primary-button cursor-pointer px-4 py-2 text-sm font-semibold text-white"
-              trackaton-on-click="admin-print-qr"
+              data-umami-event="admin-print-qr"
             >
               Skriv ut A4
             </button>
@@ -73,7 +73,7 @@ function ShopQrSign({ shop }: { shop: Doc<'shops'> }) {
               to="/s/$shopSlug/qr"
               params={{ shopSlug: shop.slug }}
               className="relaxed-secondary-button cursor-pointer px-4 py-2 text-sm font-semibold text-brand-muted"
-              trackaton-on-click="admin-public-qr-page"
+              data-umami-event="admin-public-qr-page"
             >
               Publik QR-sida
             </Link>

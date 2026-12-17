@@ -37,7 +37,7 @@ function ShopActivationSuccessPage() {
           <Link
             to="/"
             className="relaxed-primary-button mx-auto w-fit cursor-pointer px-5 py-3 text-sm font-semibold text-white"
-            trackaton-on-click="activation-back-home"
+            data-umami-event="activation-back-home"
           >
             Till startsidan
           </Link>
@@ -65,7 +65,7 @@ function ShopActivationSuccessPage() {
               to="/s/$shopSlug/qr"
               params={{ shopSlug: shop.slug }}
               className="relaxed-primary-button cursor-pointer px-5 py-3 text-sm font-semibold text-white"
-              trackaton-on-click="activation-view-qr"
+              data-umami-event="activation-view-qr"
             >
               Visa QR-kod
             </Link>
@@ -73,14 +73,14 @@ function ShopActivationSuccessPage() {
               to="/s/$shopSlug"
               params={{ shopSlug: shop.slug }}
               className="relaxed-secondary-button cursor-pointer px-5 py-3 text-sm font-semibold text-brand-muted"
-              trackaton-on-click="activation-view-shop"
+              data-umami-event="activation-view-shop"
             >
               Visa butik
             </Link>
             <Link
               to="/admin"
               className="relaxed-secondary-button cursor-pointer px-5 py-3 text-sm font-semibold text-brand-muted"
-              trackaton-on-click="activation-admin"
+              data-umami-event="activation-admin"
             >
               Adminpanel
             </Link>

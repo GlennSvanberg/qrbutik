@@ -50,7 +50,7 @@ function ShopQrPublicPage() {
           <Link
             to="/"
             className="relaxed-primary-button mx-auto w-fit cursor-pointer px-5 py-3 text-sm font-semibold text-white"
-            trackaton-on-click="public-qr-back-home"
+            data-umami-event="public-qr-back-home"
           >
             Till startsidan
           </Link>
@@ -80,7 +80,7 @@ function ShopQrPublicPage() {
           <Link
             to="/admin"
             className="text-xs font-semibold uppercase tracking-[0.2em] text-subtle hover:text-brand-muted"
-            trackaton-on-click="public-qr-admin"
+            data-umami-event="public-qr-admin"
           >
             Admin
           </Link>
@@ -109,7 +109,7 @@ function ShopQrPublicPage() {
                 to="/s/$shopSlug"
                 params={{ shopSlug: shop.slug }}
                 className="relaxed-primary-button cursor-pointer px-5 py-3 text-sm font-semibold text-white"
-                trackaton-on-click="public-qr-view-shop"
+                data-umami-event="public-qr-view-shop"
               >
                 Visa butik
               </Link>
@@ -117,7 +117,7 @@ function ShopQrPublicPage() {
                 type="button"
                 onClick={() => window.print()}
                 className="relaxed-secondary-button cursor-pointer px-5 py-3 text-sm font-semibold text-brand-muted"
-                trackaton-on-click="public-qr-print"
+                data-umami-event="public-qr-print"
               >
                 Skriv ut QR-kod
               </button>

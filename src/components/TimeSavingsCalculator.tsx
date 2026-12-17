@@ -38,7 +38,7 @@ export function TimeSavingsCalculator({
                 value={customers}
                 onChange={(e) => setCustomers(parseInt(e.target.value))}
                 className="accent-panel-range"
-                trackaton-on-click="adjust-customers"
+                data-umami-event="adjust-customers"
               />
             </div>
 

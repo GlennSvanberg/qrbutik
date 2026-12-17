@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { api } from '../../convex/_generated/api'
 import { AuthGate } from '../components/auth/AuthGate'
 import { authClient } from '../lib/authClient'
-import { trackFunnelEvent } from '../lib/trackaton'
+import { trackFunnelEvent } from '../lib/umamiBootstrap'
 
 export const Route = createFileRoute('/skapa')({
   head: () => ({
