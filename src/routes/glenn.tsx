@@ -55,7 +55,7 @@ function GlennDemoLanding() {
               to="/s/$shopSlug"
               params={{ shopSlug: DEMO_SHOP_SLUG }}
               className="text-sm font-semibold text-brand-muted underline decoration-brand-border underline-offset-4"
-              trackaton-on-click="demo-landing-back-kiosk"
+              data-umami-event="demo-landing-back-kiosk"
             >
               Tillbaka till demo
             </Link>

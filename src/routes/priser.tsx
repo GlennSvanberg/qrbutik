@@ -55,7 +55,7 @@ function PricingPage() {
           <Link
             to="/skapa"
             className="relaxed-primary-button inline-flex h-12 cursor-pointer items-center justify-center px-6 text-base font-semibold text-white"
-            trackaton-on-click="signup_started"
+            data-umami-event="signup_started"
           >
             {START_LABEL}
           </Link>
@@ -63,7 +63,7 @@ function PricingPage() {
             to="/s/$shopSlug"
             params={{ shopSlug: DEMO_SHOP_SLUG }}
             className="relaxed-secondary-button inline-flex h-12 cursor-pointer items-center justify-center px-6 text-base font-semibold text-brand-foreground"
-            trackaton-on-click="live_kiosk_click"
+            data-umami-event="live_kiosk_click"
           >
             {LIVE_KIOSK_LABEL}
           </Link>

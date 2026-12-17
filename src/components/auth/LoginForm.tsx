@@ -5,7 +5,7 @@ import {
   isDevMagicLinkEnabled,
   maybeOpenDevMagicLink,
 } from '../../lib/devMagicLink'
-import { trackFunnelEvent } from '../../lib/trackaton'
+import { trackFunnelEvent } from '../../lib/umamiBootstrap'
 
 type LoginFormProps = {
   redirectTo?: string
@@ -180,7 +180,7 @@ export function LoginForm({
             to="/logga-in"
             search={{ redirect: '/skapa' }}
             className="cursor-pointer font-semibold text-brand hover:underline"
-            trackaton-on-click="signup_started"
+            data-umami-event="signup_started"
           >
             Logga in och skapa förening
           </Link>

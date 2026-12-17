@@ -160,7 +160,7 @@ function Home() {
                         to="/s/$shopSlug"
                         params={{ shopSlug: DEMO_SHOP_SLUG }}
                         className="mt-3 inline-flex cursor-pointer text-sm font-semibold text-brand underline decoration-brand-border underline-offset-4"
-                        trackaton-on-click="live_kiosk_click"
+                        data-umami-event="live_kiosk_click"
                       >
                         {LIVE_KIOSK_LABEL} →
                       </Link>
@@ -321,10 +321,10 @@ function Home() {
                             ? 'relaxed-primary-button inline-flex h-11 cursor-pointer items-center justify-center px-4 text-sm font-semibold text-white'
                             : 'relaxed-secondary-button inline-flex h-11 cursor-pointer items-center justify-center px-4 text-sm font-semibold text-brand-foreground'
                         }
-                        trackaton-on-click="plan_selected"
-                        data-trackaton-plan={plan.id}
+                        data-umami-event="plan_selected"
+                        data-umami-event-plan={plan.id}
                         {...(plan.id === 'gratis'
-                          ? { 'data-trackaton-also': 'signup_started' }
+                          ? { 'data-umami-also': 'signup_started' }
                           : {})}
                       >
                         {plan.cta}

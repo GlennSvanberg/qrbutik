@@ -198,7 +198,7 @@ function PurchaseHistoryContent({
                         }
                       }}
                       className="grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-4 text-left"
-                      trackaton-on-click="admin-toggle-transaction"
+                      data-umami-event="admin-toggle-transaction"
                     >
                       <span className="flex h-5 w-5 items-center justify-center rounded-md border border-brand-border">
                         <input
@@ -223,7 +223,7 @@ function PurchaseHistoryContent({
                             }
                           }}
                           className="h-4 w-4 cursor-pointer accent-brand-muted"
-                          trackaton-on-click="admin-verify-transaction"
+                          data-umami-event="admin-verify-transaction"
                         />
                       </span>
                       <span>

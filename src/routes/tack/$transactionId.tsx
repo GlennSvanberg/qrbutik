@@ -40,7 +40,7 @@ function ThankYouView() {
           <Link
             to="/"
             className="relaxed-primary-button mx-auto w-fit px-5 py-3 text-sm font-semibold text-white"
-            trackaton-on-click="thankyou-back-home"
+            data-umami-event="thankyou-back-home"
           >
             Till startsidan
           </Link>
@@ -134,7 +134,7 @@ function ThankYouView() {
             <Link
               to="/glenn"
               className="relaxed-primary-button mt-4 inline-flex h-12 cursor-pointer items-center justify-center px-6 text-sm font-semibold text-white"
-              trackaton-on-click="demo-thankyou-cta"
+              data-umami-event="demo-thankyou-cta"
             >
               Skapa förening
             </Link>
@@ -148,7 +148,7 @@ function ThankYouView() {
           <Link
             to="/"
             className="text-sm font-semibold text-brand-muted hover:text-brand-foreground"
-            trackaton-on-click="thankyou-back-home"
+            data-umami-event="thankyou-back-home"
           >
             ← Till startsidan
           </Link>

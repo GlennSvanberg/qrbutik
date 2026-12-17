@@ -28,14 +28,14 @@ export function MarketingCtas({
         to="/logga-in"
         search={{ redirect: '/skapa' }}
         className="relaxed-primary-button inline-flex h-12 cursor-pointer items-center justify-center px-6 text-base font-semibold text-white"
-        trackaton-on-click={primaryTracking}
+        data-umami-event={primaryTracking}
       >
         {START_LABEL}
       </Link>
       <Link
         to="/kontakt"
         className="relaxed-secondary-button inline-flex h-12 cursor-pointer items-center justify-center px-6 text-base font-semibold text-brand-foreground"
-        trackaton-on-click={secondaryTracking}
+        data-umami-event={secondaryTracking}
       >
         {DEMO_LABEL}
       </Link>
@@ -44,7 +44,7 @@ export function MarketingCtas({
           to="/s/$shopSlug"
           params={{ shopSlug: DEMO_SHOP_SLUG }}
           className="inline-flex h-12 cursor-pointer items-center justify-center px-2 text-base font-semibold text-brand underline decoration-brand-border underline-offset-4 sm:px-4"
-          trackaton-on-click={liveKioskTracking}
+          data-umami-event={liveKioskTracking}
         >
           {LIVE_KIOSK_LABEL}
         </Link>

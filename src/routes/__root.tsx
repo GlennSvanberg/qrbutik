@@ -13,8 +13,8 @@ import {
   SITE_TAGLINE,
 } from '~/lib/marketing'
 import appCss from '~/styles/app.css?url'
-import { trackatonBootstrapSource } from '~/lib/trackaton'
 import { UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from '~/lib/umami'
+import { umamiBootstrapSource } from '~/lib/umamiBootstrap'
 import { absoluteSiteUrl, resolveSiteUrl } from '~/lib/siteUrl'
 
 const SITE_URL = resolveSiteUrl()
@@ -203,7 +203,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           src={UMAMI_SCRIPT_URL}
           data-website-id={UMAMI_WEBSITE_ID}
         />
-        <ScriptOnce>{trackatonBootstrapSource()}</ScriptOnce>
+        <ScriptOnce>{umamiBootstrapSource()}</ScriptOnce>
       </head>
       <body>
         {children}

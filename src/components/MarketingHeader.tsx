@@ -23,7 +23,7 @@ export function MarketingHeader({
         to="/logga-in"
         search={{ redirect: '/admin' }}
         className="relaxed-secondary-button inline-flex h-11 cursor-pointer items-center justify-center px-5 text-sm font-semibold text-brand-foreground"
-        trackaton-on-click={loginTracking}
+        data-umami-event={loginTracking}
       >
         Logga in
       </Link>
