@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "npx convex dev --once && concurrently -r npm:dev:web npm:dev:convex",
     "dev:web": "vite dev",
+    "dev:lan": "npx convex dev --once && concurrently -r npm:dev:web:lan npm:dev:convex",
+    "dev:web:lan": "vite dev --host",
     "dev:ts": "tsc -b -w",
     "dev:convex": "npx convex dev",
     "build": "vite build && tsc --noEmit",
@@ -66,7 +68,7 @@
     "prettier": "^3.6.2",
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.3",
-    "vite": "^8.3.4",
+    "vite": "~8.3.8",
     "vite-tsconfig-paths": "^6.0.1",
     "vitest": "4.1.12"
   },
